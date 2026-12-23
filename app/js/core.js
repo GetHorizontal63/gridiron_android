@@ -157,9 +157,36 @@
         <div class="ph-text">${eyebrow ? `<div class="ph-eyebrow">${eyebrow}</div>` : ''}<h1 class="ph-title">${esc(title)}</h1>${meta ? `<div class="ph-meta">${meta}</div>` : ''}</div>
     </section>`;
 
-    // no release channel to check: the league's data and features come from its server
-    const checkUpdate = async () => ({ status: 'none' });
-
+    // ---------------------------------------------------------------- update check: newest release on GitHub vs this build
+    const DOWNLOAD_PAGE = 'https://github.com/GetHorizontal63/gridiron_android/releases';
+    const newer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
+        for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+    async function checkUpdate(force = false) {
+        const mine = window.APP_VERSION;
+        if (!mine || mine === 'dev') return { status: 'dev' };
+        try {
+            const r = await fetch('https://api.github.com/repos/GetHorizontal63/gridiron_android/releases/latest', { headers: { Accept: 'application/vnd.github+json' } });
+            if (!r.ok) return { status: 'error' };
+            const rel = await r.json(), latest = rel.tag_name.replace(/^v/, '');
+            const apk = (rel.assets || []).find(a => /\.apk$/i.test(a.name));
+            if (!newer(latest, mine)) return { status: 'current', latest };
+            let dismissed = null; try { dismissed = localStorage.getItem('gridiron-update-dismissed'); } catch (_) { /* private mode */ }
+            if (force || dismissed !== latest) showUpdate(latest, apk && apk.browser_download_url);
+            return { status: 'update', latest };
+        } catch (_) { return { status: 'error' }; }
+    }
+    function showUpdate(latest, apkUrl) {
+        if (document.getElementById('update-bar')) return;
+        const bar = document.createElement('div');
+        bar.id = 'update-bar'; bar.className = 'update-bar';
+        bar.innerHTML = `<a href="${esc(apkUrl || DOWNLOAD_PAGE)}" target="_blank" rel="noopener"><b>Update available</b><span>Version ${esc(latest)} · tap to download</span></a>
+            <button aria-label="Dismiss">×</button>`;
+        bar.querySelector('button').addEventListener('click', () => {
+            try { localStorage.setItem('gridiron-update-dismissed', latest); } catch (_) { /* private mode */ }
+            bar.remove(); document.body.classList.remove('has-update');
+        });
+        document.body.appendChild(bar); document.body.classList.add('has-update');
+    }
 
     // "Your team" (More > Your team): the manager this phone belongs to; Watch shows their matchup when the code doesn't say
     const me = () => { try { return Number(localStorage.getItem('gt-me')) || null; } catch (_) { return null; } };
@@ -191,7 +218,7 @@
 
     window.APP = {
         me, setMe,
-        checkUpdate, version: () => window.APP_VERSION || 'dev', downloadPage: '',
+        checkUpdate, version: () => window.APP_VERSION || 'dev', downloadPage: DOWNLOAD_PAGE,
         server: () => SERVER, league: () => LEAGUE.name,
         connect: (server, token, name) => {
             store.set('gridiron.server', server); store.set('gridiron.token', token); store.set('gridiron.name', name || 'Gridiron');

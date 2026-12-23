@@ -30,10 +30,12 @@
             ${APP.seg('theme-seg', ['Light', 'Dark', 'System'], ['light', 'dark', 'system'].indexOf(theme))}
             <div class="section-h" style="margin-top:22px"><h2>League</h2></div>
             <div class="card">
-                <div class="row tall"><span class="row-main"><b>${esc(APP.league())}</b><small>${esc(APP.server().replace(/^https?:\/\//, ''))}</small></span></div>
-                <a class="row tall" href="${esc(APP.server())}/pages/members/lineup.html" target="_blank" rel="noopener"><span class="row-main"><b>Open the league website</b><small>Lineups, trades, waivers, the draft room and league settings</small></span>${chev}</a>
-                <div class="row tall"><span class="row-main"><b>Version ${esc(APP.version())}</b><small>Scores and stats load live from your league</small></span>
+                <div class="row tall"><span class="row-main"><b>${esc(APP.league())}</b><small>${esc(APP.server().replace(/^https?:\/\//, ''))}</small></span>
                     <button class="chip" id="sign-out">Sign out</button></div>
+                <a class="row tall" href="${esc(APP.server())}/pages/members/lineup.html" target="_blank" rel="noopener"><span class="row-main"><b>Open the league website</b><small>Lineups, trades, waivers, the draft room and league settings</small></span>${chev}</a>
+                <div class="row tall"><span class="row-main"><b>Version ${esc(APP.version())}</b><small id="upd-status">Scores and stats load live from your league</small></span>
+                    <button class="btn-line" id="upd-check">Check</button></div>
+                <a class="row tall" href="${APP.downloadPage}" target="_blank" rel="noopener"><span class="row-main"><b>All versions</b><small>Every release, to download and install</small></span>${chev}</a>
             </div>`;
         },
         after(route, el) {
