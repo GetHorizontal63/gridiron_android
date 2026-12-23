@@ -164,6 +164,23 @@
     // "Your team" (More > Your team): the manager this phone belongs to; Watch shows their matchup when the code doesn't say
     const me = () => { try { return Number(localStorage.getItem('gt-me')) || null; } catch (_) { return null; } };
     const setMe = id => { try { if (id) localStorage.setItem('gt-me', String(id)); else localStorage.removeItem('gt-me'); } catch (_) { /* private mode */ } };
+    // The keyboard never covers a text field. MainActivity ends the app at the keyboard's top edge, so the page gets
+    // shorter when it opens: the tab bar hides (it would sit on top of the keyboard) and the field being typed in is
+    // scrolled to the middle of what's left.
+    const typing = el => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
+        && !/^(button|checkbox|radio|range|submit|reset|file|color)$/i.test(el.type || '');
+    let fullHeight = window.innerHeight;
+    const keyboard = () => {
+        const open = typing(document.activeElement) && window.innerHeight < fullHeight - 120;
+        if (!typing(document.activeElement) || !open) fullHeight = Math.max(fullHeight, window.innerHeight);
+        document.body.classList.toggle('kb-open', open);
+        if (open) document.activeElement.scrollIntoView({ block: 'center', inline: 'nearest' });
+    };
+    window.addEventListener('resize', () => requestAnimationFrame(keyboard));
+    document.addEventListener('focusin', e => { if (typing(e.target)) setTimeout(keyboard, 350); });   // after the keyboard has opened
+    document.addEventListener('focusout', () => setTimeout(keyboard, 100));
+    window.addEventListener('orientationchange', () => { fullHeight = 0; setTimeout(() => { fullHeight = window.innerHeight; keyboard(); }, 400); });
+
     // Android back (MainActivity asks this before going back a screen): close a full-screen player first
     window.__gtBack = () => {
         if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return 'handled'; }

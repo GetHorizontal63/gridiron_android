@@ -60,7 +60,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .appbar .ab-title b{font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .appbar .ab-title small{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bar-accent);line-height:1}
 
-/* ---- tab bar (fixed; the gesture bar sits below it natively) */
+/* ---- tab bar (fixed; the gesture bar sits below it natively). Hidden while the keyboard is open (core.js). */
+body.kb-open .tabbar{display:none}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;height:var(--tabbar-h);background:var(--bar);
         display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #23272d}
 .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--bar-muted);font-size:10.5px;font-weight:700;letter-spacing:.04em;position:relative}
