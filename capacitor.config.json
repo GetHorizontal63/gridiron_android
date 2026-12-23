@@ -9,5 +9,18 @@
   "android": {
     "backgroundColor": "#0a0a0b",
     "adjustMarginsForEdgeToEdge": "force"
+  },
+  "plugins": {
+    "BackgroundRunner": {
+      "label": "io.gridiron.league.check",
+      "src": "runners/background.js",
+      "event": "checkNotifications",
+      "repeat": true,
+      "interval": 15,
+      "autoStart": true
+    },
+    "LocalNotifications": {
+      "iconColor": "#e3263f"
+    }
   }
 }
