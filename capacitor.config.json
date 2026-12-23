@@ -1,0 +1,13 @@
+{
+  "appId": "io.gridiron.league",
+  "appName": "Gridiron",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "backgroundColor": "#0a0a0b",
+    "adjustMarginsForEdgeToEdge": "force"
+  }
+}
