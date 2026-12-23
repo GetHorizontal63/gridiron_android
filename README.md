@@ -26,6 +26,7 @@ players, the draft room, waivers, trades, chat, standings and the league's histo
 | What | Where |
 |---|---|
 | Android app (this repository) | **https://github.com/GetHorizontal63/gridiron_android** |
+| Download the app (APK) | **https://github.com/GetHorizontal63/gridiron_android/releases/latest** |
 | League server and website | **https://github.com/GetHorizontal63/gridiron_web** |
 
 ---
@@ -48,6 +49,12 @@ players, the draft room, waivers, trades, chat, standings and the league's histo
 <a id="quick-start"></a>
 
 ## Quick start
+
+To install the app, open the [latest release](https://github.com/GetHorizontal63/gridiron_android/releases/latest)
+on the phone, download `Gridiron-<version>.apk`, open it, and allow installs from the browser when Android asks.
+Updates install over the old version.
+
+To build the app yourself instead:
 
 | 1. Download | 2. Assemble the app | 3. Build in Android Studio |
 |---|---|---|
