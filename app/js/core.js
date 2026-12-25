@@ -9,7 +9,10 @@
     const CONNECTED = !!(SERVER && TOKEN);
     const LEAGUE = { name: store.get('gridiron.name') || 'Gridiron' };
     const DATA_BASE = SERVER ? SERVER + '/' : '';
-    window.LEAGUE_DB_URL = DATA_BASE + 'data/league.db';                 // read by league-db.js
+    // this league's own history file (its imported seasons + every Gridiron week, live during games); the server-wide
+    // /data/league.db only carries leagues marked public, so it is the fallback before a league is picked
+    const LEAGUE_ID = store.get('gridiron.league') || '';
+    window.LEAGUE_DB_URL = DATA_BASE + (LEAGUE_ID ? `api/leagues/${LEAGUE_ID}/history/league.db` : 'data/league.db');   // read by league-db.js
     // every request to the league server carries the session token
     const nativeFetch = window.fetch.bind(window);
     window.fetch = (input, init = {}) => {
